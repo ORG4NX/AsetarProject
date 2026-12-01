@@ -1,6 +1,6 @@
 # Site PHP de l'ASETAR08 servi par Apache.
 # La base est configurée par les variables DB_HOST, DB_NAME, DB_USER, DB_PASSWORD.
-FROM php:8.3-apache
+FROM php:8.5-apache
 
 RUN docker-php-ext-install pdo_mysql
 
