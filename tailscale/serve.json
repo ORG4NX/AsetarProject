@@ -1,0 +1,12 @@
+{
+  "TCP": {
+    "8443": { "HTTPS": true }
+  },
+  "Web": {
+    "${TS_CERT_DOMAIN}:8443": {
+      "Handlers": {
+        "/": { "Proxy": "http://asetar:80" }
+      }
+    }
+  }
+}

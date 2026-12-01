@@ -39,6 +39,24 @@ services:
       start_period: 30s
     restart: unless-stopped
 
+  # Nœud Tailscale « encrypto » : sert le site en HTTPS sur le tailnet uniquement
+  # (certificat Tailscale, pas d'exposition Internet).
+  encrypto:
+    image: tailscale/tailscale:v1.104.7
+    hostname: encrypto
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_HOSTNAME=encrypto
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_SERVE_CONFIG=/config/serve.json   # https://encrypto.<tailnet>.ts.net:8443 -> asetar:80
+    volumes:
+      - encrypto-state:/var/lib/tailscale
+      - ./tailscale:/config:ro
+    depends_on:
+      - asetar
+    restart: unless-stopped
+
 volumes:
   db:
   images:
+  encrypto-state:
