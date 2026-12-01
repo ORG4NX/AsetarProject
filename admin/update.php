@@ -1,5 +1,6 @@
 <?php
 
+    require __DIR__ . '/auth.php';
     require 'database.php';
 
     if(!empty($_GET['id'])) 

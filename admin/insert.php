@@ -1,5 +1,6 @@
 <?php
      
+    require __DIR__ . '/auth.php';
     require 'database.php';
  
     $nameError = $descriptionError = $priceError = $categoryError = $imageError = $name = $description = $price = $category = $image = "";

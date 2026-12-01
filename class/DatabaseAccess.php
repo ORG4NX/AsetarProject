@@ -41,7 +41,7 @@ class DatabaseAccess {
         $hashedPassword = password_hash($pw, PASSWORD_DEFAULT);
 
         $req = "INSERT INTO Membre (id, login, pw, nom, prenom, email, type_acces, date_register, date_last_conn) 
-                VALUES (0, :login, :pw, :nom, :prenom, :email, 1, NOW(), NULL)";
+                VALUES (0, :login, :pw, :nom, :prenom, :email, 3, NOW(), NULL)";
         if (isset($login) && isset($pw) && isset($nom) && isset($prenom) && isset($email)) {
             $stmt = $this->pdo->prepare($req);
             $stmt->execute([
