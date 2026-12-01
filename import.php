@@ -8,6 +8,7 @@
  * Cela permettra de retrouver les différents objets placés dans ces fichiers.
  */
 
+require_once __DIR__ . "/config.php";
 require "class/Header.php";
 require "class/Page.php";
 require "class/Footer.php";

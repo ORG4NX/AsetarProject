@@ -9,3 +9,5 @@ BDD.sql
 .gitignore
 compose.yaml
 README.md
+config.local.php
+config.local.example.php

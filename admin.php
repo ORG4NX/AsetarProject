@@ -7,6 +7,7 @@
  */
 
 // Inclut et exécute le fichier spécifié en argument.
+require_once "admin/auth.php";
 require "import.php";
 
 // Instancie les objets de haut de page et de pied de page.

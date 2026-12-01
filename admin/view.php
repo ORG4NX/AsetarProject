@@ -1,5 +1,6 @@
 <?php
     header('Content-Type: text/html; charset=utf-8');
+    require __DIR__ . '/auth.php';
     require 'database.php';
 
     if(!empty($_GET['id'])) 

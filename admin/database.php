@@ -1,12 +1,8 @@
 <?php
+require_once __DIR__ . '/../config.php';
 
 class Database
 {
-    private static $dbHost = "localhost";
-    private static $dbName = "ASETAR08";
-    private static $dbUsername = "root";
-    private static $dbUserpassword = "";
-    
     private static $connection = null;
     
     public static function connect()
@@ -15,12 +11,8 @@ class Database
         {
             try
             {
-              // Variables DB_* en Docker, sinon valeurs d'origine
-              $host = getenv('DB_HOST') ?: self::$dbHost;
-              $name = getenv('DB_NAME') ?: self::$dbName;
-              $user = getenv('DB_USER') ?: self::$dbUsername;
-              $pass = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : self::$dbUserpassword;
-              self::$connection = new PDO("mysql:host=" . $host . ";dbname=" . $name . ";charset=utf8", $user, $pass);
+              $cfg = db_config();
+              self::$connection = new PDO("mysql:host=" . $cfg['host'] . ";dbname=" . $cfg['name'] . ";charset=utf8", $cfg['user'], $cfg['password']);
             }
             catch(PDOException $e)
             {
