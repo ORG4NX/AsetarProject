@@ -58,24 +58,6 @@ class Auth {
     }
 
 
-    // Utilise la variable globale $_SESSION de PHP, démarre une nouvelle session ou reprend une session existante.
-    public function Connect($login, $pw) {
-    session_start();
-    
-    // Récupérez les données de l'utilisateur, y compris le type d'accès
-    $userData = $this->db->SelectLogin($login);
-
-    if ($userData && password_verify($pw, $userData['pw'])) {
-        $_SESSION['login'] = $login;
-        $_SESSION['type_acces'] = $userData['type_acces'];
-        setcookie("login", md5($login), time() + 3600, "/");
-        header("location:index.php");
-        exit;
-        }
-        else {
-            return "Erreur d'identifiant ou de mot de passe.";
-        }
-    }
 
 
     // Formulaire d'inscription au site
@@ -133,7 +115,7 @@ class Auth {
                             return actions.payment.create({
                                 transactions: [
                                     {
-                                        amount: { total: '10.00', currency: 'USD' }
+                                        amount: { total: '15.00', currency: 'EUR' }
                                     }
                                 ]
                             });

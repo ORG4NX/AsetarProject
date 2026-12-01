@@ -1,28 +1,23 @@
 <?php
-    require __DIR__ . '/auth.php';
+    require_once __DIR__ . '/auth.php';
     require 'database.php';
- 
-    if(!empty($_GET['id'])) 
+
+    $id = (int) ($_POST['id'] ?? $_GET['id'] ?? 0);
+    if ($id <= 0)
     {
-        $id = checkInput($_GET['id']);
+        header("Location: ../admin.php");
+        exit;
     }
 
-    if(!empty($_POST)) 
+    if ($_SERVER['REQUEST_METHOD'] === 'POST')
     {
-        $id = checkInput($_POST['id']);
+        csrf_check();
         $db = Database::connect();
         $statement = $db->prepare("DELETE FROM Articles WHERE id = ?");
         $statement->execute(array($id));
         Database::disconnect();
         header("Location: ../admin.php");
-    }
-
-    function checkInput($data) 
-    {
-      $data = trim($data);
-      $data = stripslashes($data);
-      $data = htmlspecialchars($data);
-      return $data;
+        exit;
     }
 ?>
 
@@ -44,6 +39,7 @@
                 <h1><strong>Supprimer un item</strong></h1>
                 <br>
                 <form class="form" action="delete.php" role="form" method="post">
+                    <?php echo csrf_field(); ?>
                     <input type="hidden" name="id" value="<?php echo $id;?>"/>
                     <p class="alert alert-warning">Etes vous sur de vouloir supprimer ?</p>
                     <div class="form-actions">

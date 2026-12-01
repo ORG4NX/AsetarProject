@@ -19,7 +19,7 @@ class Header {
                 </head>";
 
         if (isset($_SESSION['login'])) {
-            $head .= "<div id='user'>Bienvenue " . $_SESSION['login'] . "</div>
+            $head .= "<div id='user'>Bienvenue " . htmlspecialchars($_SESSION['login'], ENT_QUOTES, 'UTF-8') . "</div>
                     <a class='img-fluid' href='index.php'><img src='images/AEM.png' width='15%' height='22%'></a> 
                     <nav class='navbar navbar-expand-lg navbar-light' style='background-color:#ffd130;'>
                     <a class='navbar-brand' href='../index.php'></a>

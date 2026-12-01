@@ -65,8 +65,6 @@ class DatabaseAccess {
 
         $data = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        error_log("Résultat de la requête pour $login : " . print_r($data, true));
-
         return $data; // Retourne les données ou false si aucun résultat
     }
 }

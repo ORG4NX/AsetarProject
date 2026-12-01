@@ -1,11 +1,6 @@
 <?php
-session_start();
 require_once 'import.php';
-
-// Activation de l'affichage des erreurs pour le débogage
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+session_start();
 
 // Instanciation de DatabaseAccess (variables DB_* en Docker, sinon config.local.php)
 $cfg = db_config();
@@ -25,27 +20,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $login = $_POST['login'] ?? '';
     $pw = $_POST['pw'] ?? '';
 
-    error_log("Tentative de connexion pour : " . $login);
 
     $userData = $db->SelectLogin($login);
 
-    error_log("Données utilisateur : " . print_r($userData, true));
 
     if ($userData) {
         if (password_verify($pw, $userData['pw'])) {
-            error_log("Vérification du mot de passe réussie");
-            // Connexion réussie
+            // Connexion réussie : nouvel identifiant de session (contre la fixation de session)
+            session_regenerate_id(true);
             $_SESSION['login'] = $login;
             $_SESSION['type_acces'] = $userData['type_acces'];
             header("Location: index.php");
             exit;
         } else {
-            error_log("Échec de la vérification du mot de passe");
-            echo "Mot de passe incorrect.";
+            echo "Identifiant ou mot de passe incorrect.";
         }
     } else {
-        error_log("Utilisateur non trouvé");
-        echo "Utilisateur non trouvé.";
+        echo "Identifiant ou mot de passe incorrect.";
     }
 }
 
