@@ -27,7 +27,10 @@ function csrf_field(): string
 
 function csrf_check(): void
 {
-    if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
+    $expected = $_SESSION['csrf'] ?? '';
+    $sent = $_POST['csrf'] ?? '';
+    // Jeton vide refusé : sans lui, deux chaînes vides seraient « égales ».
+    if ($expected === '' || !is_string($sent) || !hash_equals($expected, $sent)) {
         http_response_code(400);
         exit('Formulaire expiré, rechargez la page.');
     }
