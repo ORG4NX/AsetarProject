@@ -2,7 +2,7 @@
 require_once 'import.php';
 session_start();
 
-// Instanciation de DatabaseAccess (variables DB_* en Docker, sinon config.local.php)
+// Instanciation de DatabaseAccess (variables DB_* du conteneur)
 $cfg = db_config();
 $db = new DatabaseAccess($cfg['host'], $cfg['user'], $cfg['password'], $cfg['name']);
 

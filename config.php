@@ -4,23 +4,22 @@ if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.use_strict_mode', '1');
     ini_set('session.cookie_httponly', '1');
     ini_set('session.cookie_samesite', 'Lax');
-    ini_set('session.cookie_secure', (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? '1' : '0');
+    // HTTPS direct, ou terminé par le proxy Tailscale qui transmet X-Forwarded-Proto.
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+    ini_set('session.cookie_secure', $https ? '1' : '0');
 }
 
 /**
- * Paramètres de connexion à la base.
- * Ordre : variables d'environnement DB_* (Docker), sinon config.local.php (non versionné).
+ * Paramètres de connexion à la base, fournis par les variables d'environnement
+ * DB_HOST, DB_NAME, DB_USER, DB_PASSWORD (voir compose.yaml).
  */
 function db_config(): array
 {
-    static $cfg = null;
-    if ($cfg === null) {
-        $local = is_file(__DIR__ . '/config.local.php') ? require __DIR__ . '/config.local.php' : [];
-        $cfg = [];
-        foreach (['host' => 'DB_HOST', 'name' => 'DB_NAME', 'user' => 'DB_USER', 'password' => 'DB_PASSWORD'] as $key => $env) {
-            $value = getenv($env);
-            $cfg[$key] = $value !== false ? $value : ($local[$key] ?? '');
-        }
-    }
-    return $cfg;
+    return [
+        'host'     => getenv('DB_HOST') ?: '',
+        'name'     => getenv('DB_NAME') ?: '',
+        'user'     => getenv('DB_USER') ?: '',
+        'password' => getenv('DB_PASSWORD') ?: '',
+    ];
 }
