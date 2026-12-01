@@ -34,16 +34,16 @@
                         while($item = $statement->fetch()) 
                         {
                             echo '<tr>';
-                            echo '<td>'. $item['name'] . '</td>';
-                            echo '<td>'. $item['description'] . '</td>';
+                            echo '<td>'. e($item['name']) . '</td>';
+                            echo '<td>'. e($item['description']) . '</td>';
                             echo '<td>'. number_format($item['price'], 2, '.', '') . '</td>';
-                            echo '<td>'. $item['category'] . '</td>';
+                            echo '<td>'. e($item['category']) . '</td>';
                             echo '<td width=300>';
-                            echo '<a class="btn btn-outline-secondary" href="admin/view.php?id='.$item['id'].'"><span class="glyphicon glyphicon-eye-open"></span> Voir</a>';
+                            echo '<a class="btn btn-outline-secondary" href="admin/view.php?id='.(int) $item['id'].'"><span class="glyphicon glyphicon-eye-open"></span> Voir</a>';
                             echo ' ';
-                            echo '<a class="btn btn-primary" href="admin/update.php?id='.$item['id'].'"><span class="glyphicon glyphicon-pencil"></span> Modifier</a>';
+                            echo '<a class="btn btn-primary" href="admin/update.php?id='.(int) $item['id'].'"><span class="glyphicon glyphicon-pencil"></span> Modifier</a>';
                             echo ' ';
-                            echo '<a class="btn btn-danger" href="admin/delete.php?id='.$item['id'].'"><span class="glyphicon glyphicon-remove"></span> Supprimer</a>';
+                            echo '<a class="btn btn-danger" href="admin/delete.php?id='.(int) $item['id'].'"><span class="glyphicon glyphicon-remove"></span> Supprimer</a>';
                             echo '</td>';
                             echo '</tr>';
                         }

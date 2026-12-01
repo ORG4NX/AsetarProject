@@ -1,91 +1,59 @@
 <?php
-     
-    require __DIR__ . '/auth.php';
+    require_once __DIR__ . '/auth.php';
+    require_once __DIR__ . '/upload.php';
     require 'database.php';
- 
-    $nameError = $descriptionError = $priceError = $categoryError = $imageError = $name = $description = $price = $category = $image = "";
 
-    if(!empty($_POST)) 
+    $nameError = $descriptionError = $priceError = $categoryError = $imageError = $name = $description = $price = $category = "";
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST')
     {
-        $name               = checkInput($_POST['name']);
-        $description        = checkInput($_POST['description']);
-        $price              = checkInput($_POST['price']);
-        $category           = checkInput($_POST['category']); 
-        $image              = checkInput($_FILES["image"]["name"]);
-        $imagePath          = '../images/'. basename($image);
-        $imageExtension     = pathinfo($imagePath,PATHINFO_EXTENSION);
-        $isSuccess          = true;
-        $isUploadSuccess    = false;
-        
-        if(empty($name)) 
+        csrf_check();
+        $name        = trim($_POST['name'] ?? '');
+        $description = trim($_POST['description'] ?? '');
+        $price       = trim($_POST['price'] ?? '');
+        $category    = trim($_POST['category'] ?? '');
+        $isSuccess   = true;
+
+        if ($name === '')
         {
             $nameError = 'Ce champ ne peut pas être vide';
             $isSuccess = false;
         }
-        if(empty($description)) 
+        if ($description === '')
         {
             $descriptionError = 'Ce champ ne peut pas être vide';
             $isSuccess = false;
-        } 
-        if(empty($price)) 
+        }
+        if (!is_numeric($price) || $price < 0)
         {
-            $priceError = 'Ce champ ne peut pas être vide';
+            $priceError = 'Indiquez un prix valide';
             $isSuccess = false;
-        } 
-        if(empty($category)) 
+        }
+        if ($category === '')
         {
             $categoryError = 'Ce champ ne peut pas être vide';
             $isSuccess = false;
         }
-        if(empty($image)) 
+        if (empty($_FILES['image']['name']))
         {
             $imageError = 'Ce champ ne peut pas être vide';
             $isSuccess = false;
         }
-        else
+        elseif ($isSuccess)
         {
-            $isUploadSuccess = true;
-            if($imageExtension != "jpg" && $imageExtension != "png" && $imageExtension != "jpeg" && $imageExtension != "gif" ) 
-            {
-                $imageError = "Les fichiers autorises sont: .jpg, .jpeg, .png, .gif";
-                $isUploadSuccess = false;
-            }
-            if(file_exists($imagePath)) 
-            {
-                $imageError = "Le fichier existe deja";
-                $isUploadSuccess = false;
-            }
-            if($_FILES["image"]["size"] > 500000) 
-            {
-                $imageError = "Le fichier ne doit pas depasser les 500KB";
-                $isUploadSuccess = false;
-            }
-            if($isUploadSuccess) 
-            {
-                if(!move_uploaded_file($_FILES["image"]["tmp_name"], $imagePath)) 
-                {
-                    $imageError = "Il y a eu une erreur lors de l'upload";
-                    $isUploadSuccess = false;
-                } 
-            } 
+            [$image, $imageError] = save_uploaded_image($_FILES['image']);
+            $isSuccess = $image !== null;
         }
-        
-        if($isSuccess && $isUploadSuccess) 
+
+        if ($isSuccess)
         {
             $db = Database::connect();
             $statement = $db->prepare("INSERT INTO Articles (name,description,price,category,image) values(?, ?, ?, ?, ?)");
             $statement->execute(array($name,$description,$price,$category,$image));
             Database::disconnect();
             header("Location: ../admin.php");
+            exit;
         }
-    }
-
-    function checkInput($data) 
-    {
-      $data = trim($data);
-      $data = stripslashes($data);
-      $data = htmlspecialchars($data);
-      return $data;
     }
 ?>
 
@@ -107,19 +75,20 @@
             <div class="row">
                 <h1><strong>Ajouter un item</strong></h1>
                 <form class="form" action="insert.php" role="form" method="post" enctype="multipart/form-data">
+                    <?php echo csrf_field(); ?>
                     <div class="form-group">
                         <label for="name">Nom:</label>
-                        <input type="text" class="form-control" id="name" name="name" placeholder="Nom" value="<?php echo $name;?>">
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Nom" value="<?php echo e($name);?>">
                         <span class="help-inline"><?php echo $nameError;?></span>
                     </div>
                     <div class="form-group">
                         <label for="description">Description:</label>
-                        <input type="text" class="form-control" id="description" name="description" placeholder="Description" value="<?php echo $description;?>">
+                        <input type="text" class="form-control" id="description" name="description" placeholder="Description" value="<?php echo e($description);?>">
                         <span class="help-inline"><?php echo $descriptionError;?></span>
                     </div>
                     <div class="form-group">
                         <label for="price">Prix: (en €)</label>
-                        <input type="number" step="0.01" class="form-control" id="price" name="price" placeholder="Prix" value="<?php echo $price;?>">
+                        <input type="number" step="0.01" class="form-control" id="price" name="price" placeholder="Prix" value="<?php echo e($price);?>">
                         <span class="help-inline"><?php echo $priceError;?></span>
                     </div>
                     <div class="form-group">
@@ -129,7 +98,7 @@
                            $db = Database::connect();
                            foreach ($db->query('SELECT * FROM Services') as $row) 
                            {
-                                echo '<option value="'. $row['id'] .'">'. $row['name'] . '</option>';;
+                                echo '<option value="'. (int) $row['id'] .'"'. ($row['id'] == $category ? ' selected' : '') .'>'. e($row['name']) . '</option>';
                            }
                            Database::disconnect();
                         ?>

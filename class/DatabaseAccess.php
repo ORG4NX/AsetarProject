@@ -16,7 +16,7 @@ class DatabaseAccess {
 
     public function __construct($host, $user, $password, $dbname) {
         try {
-            $this->pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $password);
+            $this->pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $password);
             $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die("Erreur de connexion à la base de données : " . $e->getMessage());
@@ -64,8 +64,6 @@ class DatabaseAccess {
         $stmt->execute([':login' => $login]);
 
         $data = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        error_log("Résultat de la requête pour $login : " . print_r($data, true));
 
         return $data; // Retourne les données ou false si aucun résultat
     }

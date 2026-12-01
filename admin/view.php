@@ -1,27 +1,21 @@
 <?php
     header('Content-Type: text/html; charset=utf-8');
-    require __DIR__ . '/auth.php';
+    require_once __DIR__ . '/auth.php';
     require 'database.php';
 
-    if(!empty($_GET['id'])) 
-    {
-        $id = checkInput($_GET['id']);
-    }
-     
+    $id = (int) ($_GET['id'] ?? 0);
+
     $db = Database::connect();
     $statement = $db->prepare("SELECT Articles.id, Articles.name, Articles.description, Articles.price, Articles.image, Services.name AS category FROM Articles LEFT JOIN Services ON Articles.category = Services.id WHERE Articles.id = ?");
     $statement->execute(array($id));
     $item = $statement->fetch();
     Database::disconnect();
 
-    function checkInput($data) 
+    if (!$item)
     {
-      $data = trim($data);
-      $data = stripslashes($data);
-      $data = htmlspecialchars($data);
-      return $data;
+        header("Location: ../admin.php");
+        exit;
     }
-
 ?>
 
 <!DOCTYPE html>
@@ -44,19 +38,19 @@
                     <br>
                     <form>
                       <div class="form-group">
-                        <label>Nom:</label><?php echo '  '.$item['name'];?>
+                        <label>Nom:</label><?php echo '  '.e($item['name']);?>
                       </div>
                       <div class="form-group">
-                        <label>Description:</label><?php echo '  '.$item['description'];?>
+                        <label>Description:</label><?php echo '  '.e($item['description']);?>
                       </div>
                       <div class="form-group">
                         <label>Prix:</label><?php echo '  '.number_format((float)$item['price'], 2, '.', ''). ' €';?>
                       </div>
                       <div class="form-group">
-                        <label>Catégorie:</label><?php echo '  '.$item['category'];?>
+                        <label>Catégorie:</label><?php echo '  '.e($item['category']);?>
                       </div>
                       <div class="form-group">
-                        <label>Image:</label><?php echo '  '.$item['image'];?>
+                        <label>Image:</label><?php echo '  '.e($item['image']);?>
                       </div>
                     </form>
                     <br>
@@ -67,11 +61,11 @@
                 </div> 
                 <div class="col-sm-6 site">
                     <div class="thumbnail">
-                        <img src="<?php echo '../images/'.$item['image'];?>" alt="...">
+                        <img src="<?php echo '../images/'.e($item['image']);?>" alt="...">
                         <div class="price"><?php echo number_format((float)$item['price'], 2, '.', ''). ' €';?></div>
                           <div class="caption">
-                            <h4><?php echo $item['name'];?></h4>
-                            <p><?php echo $item['description'];?></p>
+                            <h4><?php echo e($item['name']);?></h4>
+                            <p><?php echo e($item['description']);?></p>
                           </div>
                     </div>
                 </div>

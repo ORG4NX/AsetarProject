@@ -12,7 +12,7 @@ class Database
             try
             {
               $cfg = db_config();
-              self::$connection = new PDO("mysql:host=" . $cfg['host'] . ";dbname=" . $cfg['name'] . ";charset=utf8", $cfg['user'], $cfg['password']);
+              self::$connection = new PDO("mysql:host=" . $cfg['host'] . ";dbname=" . $cfg['name'] . ";charset=utf8mb4", $cfg['user'], $cfg['password']);
             }
             catch(PDOException $e)
             {
