@@ -67,7 +67,7 @@ CREATE TABLE `Membre` (
 
 INSERT INTO `Membre` (`id`, `login`, `pw`, `nom`, `prenom`, `email`, `type_acces`, `date_last_conn`, `date_register`, `date_error_log`, `date_modif`) VALUES
 (1, 'Admin', '!', 'Lagaffe', 'Gaston', 'admin@asetar08.fr', 1, NULL, '2024-11-03 11:51:00', NULL, '2024-11-03 11:55:29'),
-(2, 'Mimi', '$2y$10$CA.bO5HNnh7woU43ZUMOwer5ejx46zKbfTF0NY8DVf898l1bcN0N6', 'Mimi', 'Momo', 'miaou@gmail.com', 2, NULL, '2024-11-03 11:51:38', NULL, '2024-11-03 11:55:32');
+(2, 'Mimi', '!', 'Mimi', 'Momo', 'miaou@gmail.com', 2, NULL, '2024-11-03 11:51:38', NULL, '2024-11-03 11:55:32');
 
 -- --------------------------------------------------------
 
